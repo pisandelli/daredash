@@ -47,9 +47,9 @@ export default defineNuxtModule<ModuleOptions>().with({
   },
   moduleDependencies: {
     '@nuxt/fonts': {
-      version: '^0.14.0',
+      version: '^1.2.2',
       defaults: {
-        processCSSVariables: true
+        processCSSVariables: 'font-prefixed-only'
       }
     },
     '@nuxt/icon': {
