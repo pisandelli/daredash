@@ -116,7 +116,6 @@ When enabled, the module:
 - auto-imports runtime composables
 - registers the internal `/studio` route
 - adds a Nuxt DevTools tab for Studio
-- exposes `runtime/public` as Nitro public assets
 
 You do not need to manually import the reset in `app.vue`.
 

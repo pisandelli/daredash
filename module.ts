@@ -4,7 +4,6 @@ import {
   addImportsDir,
   extendPages
 } from '@nuxt/kit'
-import type { Nuxt } from '@nuxt/schema'
 import { type ModuleOptions } from './src/types'
 import { debugLog } from './src/utils'
 import { setupTokens } from './src/builder/tokens'
@@ -36,15 +35,6 @@ const defaultIcons = {
   notification: 'lucide:bell',
   paginationPrev: 'lucide:chevron-left',
   paginationNext: 'lucide:chevron-right'
-}
-
-interface PublicAssetConfig {
-  dir: string
-  maxAge: number
-}
-
-interface NitroPublicAssetsConfig {
-  publicAssets?: PublicAssetConfig[]
 }
 
 export default defineNuxtModule<ModuleOptions>().with({
@@ -156,18 +146,6 @@ export default defineNuxtModule<ModuleOptions>().with({
     const resetCssPath = resolver.resolve('./runtime/assets/styles/reset.css')
     nuxt.options.css.unshift(resetCssPath)
     if (debugMode) debugLog(`Global reset injected from ${resetCssPath}`)
-
-    /**
-     * Exposes the module's `runtime/public` directory as a Nitro public asset,
-     * served with a one-year cache header.
-     */
-    ;(nuxt as Nuxt).hook('nitro:config' as any, async (nitroConfig: NitroPublicAssetsConfig) => {
-      nitroConfig.publicAssets ||= []
-      nitroConfig.publicAssets.push({
-        dir: resolver.resolve('./runtime/public'),
-        maxAge: 60 * 60 * 24 * 365
-      })
-    })
 
     /**
      * Registers the internal path aliases used by module source files.

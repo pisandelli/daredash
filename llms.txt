@@ -137,7 +137,6 @@ Confirmed in `module.ts`:
   - `#dd/styles`
   - `#dd/composables`
   - `#dd/types`
-- exposes `runtime/public` as a Nitro public asset;
 - registers the `/studio` route;
 - adds a Nuxt DevTools tab for Studio;
 - exposes `runtimeConfig.public.daredash.prefix`.
