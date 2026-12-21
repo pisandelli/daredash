@@ -20,7 +20,7 @@ describe('Modal Widget', () => {
     expect(wrapper.find('dialog').exists()).toBe(true)
   })
 
-  it('renders title and close button when title is provided', async () => {
+  it('renders the title and close button in a single-row header', async () => {
     const wrapper = await mountSuspended(Modal, {
       props: {
         open: true,
@@ -28,8 +28,9 @@ describe('Modal Widget', () => {
       }
     })
 
-    expect(wrapper.text()).toContain('Confirm Action')
-    expect(wrapper.find('button[aria-label="Close modal"]').exists()).toBe(true)
+    const header = wrapper.get('header[data-nowrap]')
+    expect(header.get('h2').text()).toBe('Confirm Action')
+    expect(header.find('button[aria-label="Close modal"]').exists()).toBe(true)
   })
 
   it('renders footer slot', async () => {

@@ -102,7 +102,7 @@ export default defineNuxtComponent({
         modalContent.push(
           h(
             DdCluster,
-            { between: true, tag: 'header', class: styles.header },
+            { between: true, nowrap: true, tag: 'header', class: styles.header },
             () => [
               h('h2', { id: titleId, class: styles.title }, props.title),
               h(

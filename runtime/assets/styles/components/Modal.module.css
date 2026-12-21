@@ -64,11 +64,16 @@
 
 .title {
   margin: 0;
+  min-inline-size: 0;
   font-size: var(--local-title-font-size);
   font-weight: var(--local-title-font-weight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .close {
+  flex-shrink: 0;
   background: none;
   border: none;
   cursor: pointer;
