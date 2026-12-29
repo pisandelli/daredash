@@ -63,6 +63,11 @@ Examples:
 
 These are thin wrappers around primitives whose main role is integration with `vee-validate`.
 
+The module includes vee-validate 4 but does not depend directly on Zod or its
+vee-validate adapter; applications own their choice of schema validator.
+Nuxt 4.7.1 or later in the Nuxt 4 series is required. Studio is registered at
+`/studio` independently of the optional Nuxt DevTools 4 dock.
+
 ### Widgets
 
 Examples:

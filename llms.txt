@@ -125,6 +125,8 @@ Confirmed in `module.ts`:
 
 These are included as DareDash runtime dependencies and registered automatically through `moduleDependencies`, so consumers do not normally need to install them separately.
 
+DareDash requires Nuxt ^4.7.1 and uses vee-validate 4. Zod and `@vee-validate/zod` are not included; applications using either must declare compatible versions themselves. Nuxt DevTools 4 is optional and must be installed separately for the Studio dock; `/studio` remains available without it.
+
 ### Effects of the module in a Nuxt app
 
 Confirmed in `module.ts`:
@@ -138,7 +140,7 @@ Confirmed in `module.ts`:
   - `#dd/composables`
   - `#dd/types`
 - registers the `/studio` route;
-- adds a Nuxt DevTools tab for Studio;
+- adds a Studio dock when Nuxt DevTools 4 is installed;
 - exposes `runtimeConfig.public.daredash.prefix`.
 
 ### Icon configuration

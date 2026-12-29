@@ -5,6 +5,7 @@ runtime/assets/styles/generated/
 coverage/
 .vitest-cache/
 test/fixtures/**/.nuxt/
+test/fixtures/**/.output/
 test/fixtures/**/node_modules/
 
 dist/

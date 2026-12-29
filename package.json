@@ -1,6 +1,6 @@
 {
   "name": "@pisandelli/daredash",
-  "version": "0.0.57-beta",
+  "version": "0.0.58-beta",
   "type": "module",
   "description": "Provides a design token-powered UI component library and styling system for Nuxt.",
   "main": "./dist/module.mjs",
@@ -55,36 +55,36 @@
     "provenance": true
   },
   "peerDependencies": {
-    "nuxt": "^4.3.0"
+    "nuxt": "^4.7.1"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.124",
+    "@iconify-json/lucide": "^1.2.170",
     "@iconify-json/svg-spinners": "^1.2.4",
-    "@nuxt/devtools-kit": "^3.2.4",
+    "@nuxt/devtools-kit": "^4.4.0",
     "@nuxt/fonts": "^1.2.2",
-    "@nuxt/icon": "^2.5.0",
-    "@nuxt/kit": "^4.5.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/kit": "^4.7.1",
     "@vee-validate/nuxt": "^4.15.1",
-    "@vee-validate/zod": "^4.15.1",
-    "defu": "^6.1.4",
-    "vee-validate": "^4.15.1",
-    "zod": "^3.24.0"
+    "defu": "^6.1.7",
+    "vee-validate": "^4.15.1"
   },
   "devDependencies": {
-    "@nuxt/module-builder": "^1.0.2",
-    "@nuxt/schema": "^4.5.2",
-    "@nuxt/test-utils": "^4.1.0",
-    "@types/node": "^25.6.2",
-    "@vitest/coverage-v8": "4.1.10",
-    "@vue/test-utils": "^2.4.11",
-    "happy-dom": "^20.11.1",
-    "nuxt": "^4.5.2",
-    "playwright-core": "^1.59.1",
+    "@nuxt/devtools": "^4.4.0",
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/schema": "^4.7.1",
+    "@nuxt/test-utils": "^4.5.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "nuxt": "^4.7.1",
+    "playwright-core": "^1.66.1",
     "unbuild": "^3.6.1",
-    "vite": "^8.2.1",
-    "vitest": "^4.1.10",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
     "vitest-environment-nuxt": "^2.0.0",
-    "vue-test-runtime": "npm:vue@3.5.41",
-    "vue-tsc": "^3.1.1"
+    "vue": "3.5.48",
+    "vue-test-runtime": "npm:vue@3.5.48",
+    "vue-tsc": "^3.4.5"
   }
 }

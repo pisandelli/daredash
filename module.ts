@@ -8,7 +8,7 @@ import { type ModuleOptions } from './src/types'
 import { debugLog } from './src/utils'
 import { setupTokens } from './src/builder/tokens'
 import { setupComponents } from './src/builder/components'
-import { addCustomTab } from '@nuxt/devtools-kit'
+import { NUXT_DEVTOOLS_GROUP_ID, onDevtoolsReady } from '@nuxt/devtools-kit'
 import { resolveTokenPaths } from './src/utils/resolveTokenPaths'
 
 const moduleTokensPath =
@@ -42,7 +42,7 @@ export default defineNuxtModule<ModuleOptions>().with({
     name: 'daredash',
     configKey: 'daredash',
     compatibility: {
-      nuxt: '^4.3.0'
+      nuxt: '^4.7.1'
     }
   },
   moduleDependencies: {
@@ -53,7 +53,7 @@ export default defineNuxtModule<ModuleOptions>().with({
       }
     },
     '@nuxt/icon': {
-      version: '^2.5.0',
+      version: '^2.6.5',
       defaults: {
         clientBundle: {
           icons: Object.values(defaultIcons),
@@ -188,19 +188,18 @@ export default defineNuxtModule<ModuleOptions>().with({
 
     /**
      * Registers a custom tab in Nuxt DevTools pointing to the Studio page.
-     * Uses a runtime type cast because `devtools:customTabs` is not part of
-     * `NuxtHooks` — it belongs to `@nuxt/devtools`, which is an optional peer
-     * and intentionally not declared as a hard dependency of this module.
+     * DevTools is optional; the hook runs only when DevTools 4 is available.
      */
-    addCustomTab({
-      name: 'dd-studio',
-      title: 'DareDash Studio',
-      icon: 'lucide:paintbrush',
-      view: {
+    onDevtoolsReady((ctx) => {
+      ctx.docks.register({
+        id: 'dd-studio',
+        title: 'DareDash Studio',
+        icon: 'lucide:paintbrush',
         type: 'iframe',
-        src: '/studio'
-      }
-    })
+        url: '/studio',
+        groupId: NUXT_DEVTOOLS_GROUP_ID
+      })
+    }, nuxt)
 
     /**
      * HMR for Design Tokens

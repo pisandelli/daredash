@@ -620,6 +620,10 @@ It renders a native `<label>` and is most useful in custom form compositions whe
 
 Use the `Form*` surface when the page already relies on `vee-validate` and you want DareDash to stay aligned with that validation flow.
 
+These wrappers use vee-validate 4. DareDash does not provide a schema library or
+the Zod adapter: install and manage those separately if your application uses
+them, and check their compatibility with vee-validate 4.
+
 Main wrappers:
 
 - `dd-form-input`

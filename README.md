@@ -2,6 +2,9 @@
 
 Token-driven UI library for Nuxt.
 
+Requires Nuxt 4.7.1 or later in the Nuxt 4 series. Nuxt DevTools 4 is optional;
+install `@nuxt/devtools` separately to open Studio from its dock.
+
 `@pisandelli/daredash` is a Nuxt-first UI library built around reusable components, JSON design tokens, CSS Modules, semantic attrs, and a built-in Studio for theme exploration. If you want a UI layer that stays consistent while remaining easy to theme and evolve, this is the front door.
 
 ## Documentation Map
@@ -114,7 +117,7 @@ When you enable `@pisandelli/daredash`, the module:
 - injects the reset stylesheet and token output
 - auto-imports runtime composables
 - exposes the `/studio` route
-- adds a Nuxt DevTools tab for Studio
+- adds a Studio dock when Nuxt DevTools 4 is installed
 
 This is why DareDash should be understood as a Nuxt module first, not as a disconnected component package.
 
@@ -147,7 +150,7 @@ Studio is one of DareDash’s strongest differentiators.
 It is exposed at:
 
 - `/studio`
-- and as a dedicated tab in Nuxt DevTools
+- and as a dedicated dock in Nuxt DevTools 4, when installed
 
 Studio helps teams preview token changes, inspect components, iterate on themes, and export overrides without rewriting component logic.
 

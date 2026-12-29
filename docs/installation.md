@@ -6,11 +6,34 @@ Next step after this guide: [Layout Primitives](./layout.md)
 
 ## 1. Install the module
 
+DareDash requires Nuxt 4.7.1 or later within Nuxt 4. Existing projects on
+Nuxt 4.3–4.6 must upgrade Nuxt before updating DareDash.
+
 ```bash
 pnpm add @pisandelli/daredash
 ```
 
 This installs DareDash and its runtime package dependencies. You do not need to separately add `@nuxt/fonts`, `@nuxt/icon`, or `@vee-validate/nuxt` in the usual case.
+
+DareDash does not install Zod or `@vee-validate/zod`. If your application uses
+them directly, declare them in your own dependencies and choose versions that
+are compatible with each other. The bundled form wrappers use vee-validate 4.
+
+Nuxt DevTools is optional and is no longer bundled with Nuxt 4.7. Install
+`@nuxt/devtools@^4` as a development dependency to use the Studio dock. The
+`/studio` route remains available without DevTools.
+
+### Upgrading from an earlier DareDash version
+
+1. Upgrade the application to Nuxt 4.7.1 or later in the Nuxt 4 series, and
+   update Vue to a version accepted by Nuxt.
+2. Install `@nuxt/devtools@^4` as a development dependency if you use the
+   Studio dock; otherwise open `/studio` directly.
+3. Declare any schema libraries and adapters used by your application directly.
+   In particular, `@vee-validate/zod` 4 requires Zod 3, while the fix for
+   [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
+   starts with Zod 4.6.6. Do not force an incompatible Zod 4 override under
+   the v4 adapter; select a compatible validation approach for your application.
 
 You can also use a local module path while developing inside a monorepo.
 
@@ -115,7 +138,7 @@ When enabled, the module:
 - processes tokens into CSS custom properties and theme layers
 - auto-imports runtime composables
 - registers the internal `/studio` route
-- adds a Nuxt DevTools tab for Studio
+- adds a Studio dock when Nuxt DevTools 4 is installed
 
 You do not need to manually import the reset in `app.vue`.
 
@@ -170,7 +193,7 @@ export default defineAppConfig({
 Studio is available at:
 
 - `/studio`
-- and as a dedicated Nuxt DevTools tab
+- and as a dedicated dock when Nuxt DevTools 4 is installed
 
 Studio is useful for:
 
